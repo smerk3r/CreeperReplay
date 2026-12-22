@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "dev.creeperreplay.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "OptionsKeyMappingsAccessor",
+    "OptionsMixin",
+    "MinecraftMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
