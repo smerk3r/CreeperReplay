@@ -33,6 +33,7 @@ dependencies {
 
 loom {
     mixin {
+        useLegacyMixinAp = true
         defaultRefmapName = "creeperreplay-refmap.json"
     }
 }
