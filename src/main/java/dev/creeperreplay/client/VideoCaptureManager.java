@@ -1,7 +1,7 @@
 package dev.creeperreplay.client;
 
 import net.minecraft.client.Minecraft;
-import org.jcodec.api.SequenceEncoder;
+import org.jcodec.api.awt.AWTSequenceEncoder;
 
 import javax.imageio.ImageIO;
 import javax.swing.JFileChooser;
@@ -134,7 +134,7 @@ public final class VideoCaptureManager {
             }
             if (frames.isEmpty()) throw new IllegalStateException("No captured frames");
             Files.createDirectories(destination.toAbsolutePath().getParent());
-            SequenceEncoder encoder = SequenceEncoder.createSequenceEncoder(destination.toFile(), FPS);
+            AWTSequenceEncoder encoder = AWTSequenceEncoder.createSequenceEncoder(destination.toFile(), FPS);
             for (Path framePath : frames) {
                 BufferedImage frame = ImageIO.read(framePath.toFile());
                 if (frame != null) encoder.encodeImage(frame);
