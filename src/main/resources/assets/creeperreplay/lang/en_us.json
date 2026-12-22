@@ -17,5 +17,6 @@
   "screen.creeperreplay.start_hint": "%s  Start recording",
   "screen.creeperreplay.stop_hint": "%s  Stop and save",
   "screen.creeperreplay.menu_hint": "%s  Open this menu",
-  "screen.creeperreplay.rebind_hint": "Change keys in Options > Controls > Key Binds."
+  "screen.creeperreplay.rebind_hint": "Change keys in Options > Controls.",
+  "screen.creeperreplay.export_mp4": "Export MP4 video"
 }
