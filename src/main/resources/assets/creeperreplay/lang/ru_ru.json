@@ -17,5 +17,6 @@
   "screen.creeperreplay.start_hint": "%s  Начать запись",
   "screen.creeperreplay.stop_hint": "%s  Остановить и сохранить",
   "screen.creeperreplay.menu_hint": "%s  Открыть это меню",
-  "screen.creeperreplay.rebind_hint": "Изменить клавиши: Настройки > Управление > Назначение клавиш."
+  "screen.creeperreplay.rebind_hint": "Изменить клавиши: Настройки > Управление.",
+  "screen.creeperreplay.export_mp4": "Экспортировать видео MP4"
 }
