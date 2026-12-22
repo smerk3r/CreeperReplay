@@ -6,6 +6,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.resources.Identifier;
+import dev.creeperreplay.mixin.client.OptionsKeyMappingsAccessor;
 import org.lwjgl.glfw.GLFW;
 
 public final class CreeperReplayClient implements ClientModInitializer {
