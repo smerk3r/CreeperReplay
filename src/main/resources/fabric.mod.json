@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "creeperreplay",
+  "version": "${version}",
+  "name": "CreeperReplay",
+  "description": "Replay capture foundation and cinematic camera tools for Fabric.",
+  "authors": ["smerk3r"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.creeperreplay.client.CreeperReplayClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "fabric-api": ">=0.141.7",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  }
+}
