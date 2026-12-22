@@ -12,7 +12,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Records a lightweight camera path. Full world/entity replay capture is a later milestone. */
+/** Records a lightweight camera path and a separate gameplay-window video capture. */
 public final class ReplayManager {
     public enum State { IDLE, RECORDING, PAUSED }
 
@@ -26,10 +26,11 @@ public final class ReplayManager {
 
     private ReplayManager() { }
 
-    public static void start() {
+    public static void start(Minecraft client) {
         FRAMES.clear();
         elapsedTicks = 0;
         state = State.RECORDING;
+        VideoCaptureManager.start(client);
     }
 
     public static void togglePause() {
@@ -40,6 +41,7 @@ public final class ReplayManager {
     public static void stop(Minecraft client) {
         if (state == State.IDLE) return;
         state = State.IDLE;
+        VideoCaptureManager.stop();
         if (FRAMES.isEmpty()) {
             lastSaved = "Empty replay - nothing to save";
             return;
@@ -49,6 +51,7 @@ public final class ReplayManager {
 
     public static void tick(Minecraft client) {
         if (state != State.RECORDING) return;
+        VideoCaptureManager.capture(client);
         LocalPlayer player = client.player;
         if (player == null || client.level == null) return;
         elapsedTicks++;
