@@ -1,0 +1,21 @@
+{
+  "category.creeperreplay": "CreeperReplay",
+  "key.creeperreplay.open_controls": "Открыть меню реплея",
+  "key.creeperreplay.start_recording": "Начать запись реплея",
+  "key.creeperreplay.stop_recording": "Остановить и сохранить запись",
+  "screen.creeperreplay.title": "CreeperReplay",
+  "screen.creeperreplay.start": "Начать запись",
+  "screen.creeperreplay.pause": "Пауза",
+  "screen.creeperreplay.resume": "Продолжить",
+  "screen.creeperreplay.stop_save": "Остановить и сохранить",
+  "screen.creeperreplay.camera_path": "Траектория камеры",
+  "screen.creeperreplay.motion": "Движение камеры: %s",
+  "screen.creeperreplay.smooth": "Плавно",
+  "screen.creeperreplay.instant": "Мгновенно",
+  "screen.creeperreplay.samples": "Кадры камеры: %s",
+  "screen.creeperreplay.shortcuts": "БЫСТРЫЕ КЛАВИШИ",
+  "screen.creeperreplay.start_hint": "%s  Начать запись",
+  "screen.creeperreplay.stop_hint": "%s  Остановить и сохранить",
+  "screen.creeperreplay.menu_hint": "%s  Открыть это меню",
+  "screen.creeperreplay.rebind_hint": "Изменить клавиши: Настройки > Управление > Назначение клавиш."
+}
