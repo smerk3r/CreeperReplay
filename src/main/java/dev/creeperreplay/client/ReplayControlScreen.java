@@ -8,31 +8,52 @@ import net.minecraft.network.chat.Component;
 public final class ReplayControlScreen extends Screen {
     private static final int LEFT = 14;
     private static final int TOP = 28;
-    private static final int WIDTH = 190;
+    private static final int WIDTH = 218;
 
     public ReplayControlScreen() {
-        super(Component.literal("CreeperReplay"));
+        super(Component.translatable("screen.creeperreplay.title"));
     }
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        // Deliberately do not draw a dim background: the world remains visible behind the panel.
-        graphics.fill(LEFT, TOP, LEFT + WIDTH, TOP + 220, 0xE8171822);
+        // Keep the game visible behind the compact control panel.
+        graphics.fill(LEFT, TOP, LEFT + WIDTH, TOP + 278, 0xE8171822);
         graphics.fill(LEFT, TOP, LEFT + WIDTH, TOP + 28, 0xFF25283A);
         graphics.drawString(font, "CREEPERREPLAY", LEFT + 10, TOP + 10, 0xFFF0F0FF, false);
 
-        drawButton(graphics, "Start recording", TOP + 42, 0xFF285C45, mouseX, mouseY);
-        String pauseLabel = ReplayManager.state() == ReplayManager.State.PAUSED ? "Resume" : "Pause";
+        drawButton(graphics, Component.translatable("screen.creeperreplay.start").getString(),
+                TOP + 42, 0xFF285C45, mouseX, mouseY);
+        String pauseLabel = ReplayManager.state() == ReplayManager.State.PAUSED
+                ? Component.translatable("screen.creeperreplay.resume").getString()
+                : Component.translatable("screen.creeperreplay.pause").getString();
         drawButton(graphics, pauseLabel, TOP + 78, 0xFF42445C, mouseX, mouseY);
-        drawButton(graphics, "Stop & save", TOP + 114, 0xFF653B43, mouseX, mouseY);
+        drawButton(graphics, Component.translatable("screen.creeperreplay.stop_save").getString(),
+                TOP + 114, 0xFF653B43, mouseX, mouseY);
 
-        graphics.drawString(font, "Camera path", LEFT + 10, TOP + 160, 0xFFB9BCD0, false);
-        graphics.drawString(font, "Motion: " + (ReplayManager.smoothCamera() ? "Smooth" : "Instant"),
-                LEFT + 10, TOP + 178, 0xFFE7E8F4, false);
-        graphics.drawString(font, "Samples: " + ReplayManager.frameCount(), LEFT + 10, TOP + 196,
+        graphics.drawString(font, Component.translatable("screen.creeperreplay.camera_path"),
+                LEFT + 10, TOP + 152, 0xFFB9BCD0, false);
+        graphics.drawString(font, Component.translatable("screen.creeperreplay.motion",
+                        ReplayManager.smoothCamera()
+                                ? Component.translatable("screen.creeperreplay.smooth")
+                                : Component.translatable("screen.creeperreplay.instant")),
+                LEFT + 10, TOP + 170, 0xFFE7E8F4, false);
+        graphics.drawString(font, Component.translatable("screen.creeperreplay.samples",
+                ReplayManager.frameCount()), LEFT + 10, TOP + 188, 0xFF9EA2B8, false);
+        graphics.drawString(font, ReplayManager.lastSaved(), LEFT + 10, TOP + 206,
                 0xFF9EA2B8, false);
-        graphics.drawString(font, ReplayManager.lastSaved(), LEFT + 10, TOP + 208,
-                0xFF9EA2B8, false);
+
+        graphics.fill(LEFT + 8, TOP + 228, LEFT + WIDTH - 8, TOP + 229, 0x665F6380);
+        graphics.drawString(font, Component.translatable("screen.creeperreplay.shortcuts"),
+                LEFT + 10, TOP + 237, 0xFFD8D9E8, false);
+        graphics.drawString(font, Component.translatable("screen.creeperreplay.start_hint",
+                        CreeperReplayClient.startRecordingKey().getKey().getDisplayName()),
+                LEFT + 10, TOP + 251, 0xFF9FE0B6, false);
+        graphics.drawString(font, Component.translatable("screen.creeperreplay.stop_hint",
+                        CreeperReplayClient.stopRecordingKey().getKey().getDisplayName()),
+                LEFT + 10, TOP + 265, 0xFFE6A5A5, false);
+        graphics.drawString(font, Component.translatable("screen.creeperreplay.menu_hint",
+                        CreeperReplayClient.openControlsKey().getKey().getDisplayName()),
+                LEFT + 10, TOP + 279, 0xFFB9C9F0, false);
         super.render(graphics, mouseX, mouseY, delta);
     }
 
@@ -50,7 +71,7 @@ public final class ReplayControlScreen extends Screen {
         else if (inside(mouseX, mouseY, TOP + 78)) ReplayManager.togglePause();
         else if (inside(mouseX, mouseY, TOP + 114)) ReplayManager.stop(Minecraft.getInstance());
         else if (mouseX >= LEFT + 8 && mouseX <= LEFT + WIDTH - 8
-                && mouseY >= TOP + 172 && mouseY <= TOP + 194) ReplayManager.toggleSmoothCamera();
+                && mouseY >= TOP + 164 && mouseY <= TOP + 186) ReplayManager.toggleSmoothCamera();
         else return super.mouseClicked(mouseX, mouseY, button);
         return true;
     }
