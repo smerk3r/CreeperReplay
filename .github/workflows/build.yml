@@ -27,7 +27,7 @@ jobs:
           gradle-version: '9.2.1'
       - name: Build mod
         run: gradle build --no-daemon
-      - name: Upload mod JAR
+      - name: Upload single mod JAR
         uses: actions/upload-artifact@v4
         with:
           name: CreeperReplay-1.21.11
