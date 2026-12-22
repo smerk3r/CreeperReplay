@@ -1,4 +1,21 @@
 {
-  "key.creeperreplay.open_controls": "Open replay controls",
-  "category.creeperreplay": "CreeperReplay"
+  "category.creeperreplay": "CreeperReplay",
+  "key.creeperreplay.open_controls": "Open replay menu",
+  "key.creeperreplay.start_recording": "Start replay recording",
+  "key.creeperreplay.stop_recording": "Stop replay recording",
+  "screen.creeperreplay.title": "CreeperReplay",
+  "screen.creeperreplay.start": "Start recording",
+  "screen.creeperreplay.pause": "Pause",
+  "screen.creeperreplay.resume": "Resume",
+  "screen.creeperreplay.stop_save": "Stop & save",
+  "screen.creeperreplay.camera_path": "Camera path",
+  "screen.creeperreplay.motion": "Camera motion: %s",
+  "screen.creeperreplay.smooth": "Smooth",
+  "screen.creeperreplay.instant": "Instant",
+  "screen.creeperreplay.samples": "Samples: %s",
+  "screen.creeperreplay.shortcuts": "QUICK KEYS",
+  "screen.creeperreplay.start_hint": "%s  Start recording",
+  "screen.creeperreplay.stop_hint": "%s  Stop and save",
+  "screen.creeperreplay.menu_hint": "%s  Open this menu",
+  "screen.creeperreplay.rebind_hint": "Change keys in Options > Controls > Key Binds."
 }
