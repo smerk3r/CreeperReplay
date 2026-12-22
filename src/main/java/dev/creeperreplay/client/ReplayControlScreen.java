@@ -3,6 +3,7 @@ package dev.creeperreplay.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 public final class ReplayControlScreen extends Screen {
@@ -45,13 +46,13 @@ public final class ReplayControlScreen extends Screen {
         graphics.drawString(font, Component.translatable("screen.creeperreplay.shortcuts"),
                 LEFT + 10, TOP + 237, 0xFFD8D9E8, false);
         graphics.drawString(font, Component.translatable("screen.creeperreplay.start_hint",
-                        CreeperReplayClient.startRecordingKey().getKey().getDisplayName()),
+                        CreeperReplayClient.startRecordingKey().getTranslatedKeyMessage()),
                 LEFT + 10, TOP + 251, 0xFF9FE0B6, false);
         graphics.drawString(font, Component.translatable("screen.creeperreplay.stop_hint",
-                        CreeperReplayClient.stopRecordingKey().getKey().getDisplayName()),
+                        CreeperReplayClient.stopRecordingKey().getTranslatedKeyMessage()),
                 LEFT + 10, TOP + 265, 0xFFE6A5A5, false);
         graphics.drawString(font, Component.translatable("screen.creeperreplay.menu_hint",
-                        CreeperReplayClient.openControlsKey().getKey().getDisplayName()),
+                        CreeperReplayClient.openControlsKey().getTranslatedKeyMessage()),
                 LEFT + 10, TOP + 279, 0xFFB9C9F0, false);
         graphics.drawString(font, Component.translatable("screen.creeperreplay.rebind_hint"),
                 LEFT + 10, TOP + 293, 0xFF9297AE, false);
@@ -66,14 +67,16 @@ public final class ReplayControlScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+    public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
+        if (click.button() != 0) return super.mouseClicked(click, doubled);
+        double mouseX = click.x();
+        double mouseY = click.y();
         if (inside(mouseX, mouseY, TOP + 42)) ReplayManager.start();
         else if (inside(mouseX, mouseY, TOP + 78)) ReplayManager.togglePause();
         else if (inside(mouseX, mouseY, TOP + 114)) ReplayManager.stop(Minecraft.getInstance());
         else if (mouseX >= LEFT + 8 && mouseX <= LEFT + WIDTH - 8
                 && mouseY >= TOP + 164 && mouseY <= TOP + 186) ReplayManager.toggleSmoothCamera();
-        else return super.mouseClicked(mouseX, mouseY, button);
+        else return super.mouseClicked(click, doubled);
         return true;
     }
 
