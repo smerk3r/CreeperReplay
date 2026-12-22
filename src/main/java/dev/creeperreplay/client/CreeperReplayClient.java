@@ -9,13 +9,27 @@ import org.lwjgl.glfw.GLFW;
 
 public final class CreeperReplayClient implements ClientModInitializer {
     private static KeyMapping openControls;
+    private static KeyMapping startRecording;
+    private static KeyMapping stopRecording;
 
     @Override
     public void onInitializeClient() {
         openControls = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.creeperreplay.open_controls",
                 InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_R,
+                GLFW.GLFW_KEY_0,
+                "category.creeperreplay"
+        ));
+        startRecording = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+                "key.creeperreplay.start_recording",
+                InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_F9,
+                "category.creeperreplay"
+        ));
+        stopRecording = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+                "key.creeperreplay.stop_recording",
+                InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_F10,
                 "category.creeperreplay"
         ));
 
@@ -25,7 +39,19 @@ public final class CreeperReplayClient implements ClientModInitializer {
                     client.setScreen(new ReplayControlScreen());
                 }
             }
+            while (startRecording.consumeClick()) {
+                if (client.player != null && client.level != null) {
+                    ReplayManager.start();
+                }
+            }
+            while (stopRecording.consumeClick()) {
+                ReplayManager.stop(client);
+            }
             ReplayManager.tick(client);
         });
     }
+
+    public static KeyMapping openControlsKey() { return openControls; }
+    public static KeyMapping startRecordingKey() { return startRecording; }
+    public static KeyMapping stopRecordingKey() { return stopRecording; }
 }
