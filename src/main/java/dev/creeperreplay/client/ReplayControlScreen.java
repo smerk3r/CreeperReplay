@@ -9,7 +9,8 @@ import net.minecraft.network.chat.Component;
 public final class ReplayControlScreen extends Screen {
     private static final int LEFT = 14;
     private static final int TOP = 28;
-    private static final int WIDTH = 218;
+    private static final int WIDTH = 232;
+    private static final int PANEL_HEIGHT = 366;
 
     public ReplayControlScreen() {
         super(Component.translatable("screen.creeperreplay.title"));
@@ -17,7 +18,7 @@ public final class ReplayControlScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        graphics.fill(LEFT, TOP, LEFT + WIDTH, TOP + 306, 0xE8171822);
+        graphics.fill(LEFT, TOP, LEFT + WIDTH, TOP + PANEL_HEIGHT, 0xE8171822);
         graphics.fill(LEFT, TOP, LEFT + WIDTH, TOP + 28, 0xFF25283A);
         graphics.drawString(font, "CREEPERREPLAY", LEFT + 10, TOP + 10, 0xFFF0F0FF, false);
 
@@ -56,6 +57,11 @@ public final class ReplayControlScreen extends Screen {
                 LEFT + 10, TOP + 279, 0xFFB9C9F0, false);
         graphics.drawString(font, Component.translatable("screen.creeperreplay.rebind_hint"),
                 LEFT + 10, TOP + 293, 0xFF9297AE, false);
+
+        drawButton(graphics, Component.translatable("screen.creeperreplay.export_mp4").getString(),
+                TOP + 316, 0xFF454A78, mouseX, mouseY);
+        graphics.drawString(font, VideoCaptureManager.status(),
+                LEFT + 10, TOP + 350, 0xFFB9BCD0, false);
         super.render(graphics, mouseX, mouseY, delta);
     }
 
@@ -71,11 +77,12 @@ public final class ReplayControlScreen extends Screen {
         if (click.button() != 0) return super.mouseClicked(click, doubled);
         double mouseX = click.x();
         double mouseY = click.y();
-        if (inside(mouseX, mouseY, TOP + 42)) ReplayManager.start();
+        if (inside(mouseX, mouseY, TOP + 42)) ReplayManager.start(Minecraft.getInstance());
         else if (inside(mouseX, mouseY, TOP + 78)) ReplayManager.togglePause();
         else if (inside(mouseX, mouseY, TOP + 114)) ReplayManager.stop(Minecraft.getInstance());
         else if (mouseX >= LEFT + 8 && mouseX <= LEFT + WIDTH - 8
                 && mouseY >= TOP + 164 && mouseY <= TOP + 186) ReplayManager.toggleSmoothCamera();
+        else if (inside(mouseX, mouseY, TOP + 316)) VideoCaptureManager.chooseExportLocation();
         else return super.mouseClicked(click, doubled);
         return true;
     }
