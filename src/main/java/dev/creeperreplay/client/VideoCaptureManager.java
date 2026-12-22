@@ -32,7 +32,7 @@ public final class VideoCaptureManager {
     private static int tickCounter;
     private static volatile String status = "MP4: нет кадров";
     private static final AtomicBoolean exporting = new AtomicBoolean(false);
-    private static final int FPS = 10;
+    private static final int FPS = 5;
     private static final int MAX_WIDTH = 1280;
 
     private VideoCaptureManager() { }
