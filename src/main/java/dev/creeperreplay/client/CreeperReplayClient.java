@@ -45,7 +45,7 @@ public final class CreeperReplayClient implements ClientModInitializer {
             }
             while (startRecording.consumeClick()) {
                 if (client.player != null && client.level != null) {
-                    ReplayManager.start();
+                    ReplayManager.start(client);
                 }
             }
             while (stopRecording.consumeClick()) {
