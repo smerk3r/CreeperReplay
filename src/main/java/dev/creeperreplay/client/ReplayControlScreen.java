@@ -16,8 +16,7 @@ public final class ReplayControlScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        // Keep the game visible behind the compact control panel.
-        graphics.fill(LEFT, TOP, LEFT + WIDTH, TOP + 278, 0xE8171822);
+        graphics.fill(LEFT, TOP, LEFT + WIDTH, TOP + 306, 0xE8171822);
         graphics.fill(LEFT, TOP, LEFT + WIDTH, TOP + 28, 0xFF25283A);
         graphics.drawString(font, "CREEPERREPLAY", LEFT + 10, TOP + 10, 0xFFF0F0FF, false);
 
@@ -54,6 +53,8 @@ public final class ReplayControlScreen extends Screen {
         graphics.drawString(font, Component.translatable("screen.creeperreplay.menu_hint",
                         CreeperReplayClient.openControlsKey().getKey().getDisplayName()),
                 LEFT + 10, TOP + 279, 0xFFB9C9F0, false);
+        graphics.drawString(font, Component.translatable("screen.creeperreplay.rebind_hint"),
+                LEFT + 10, TOP + 293, 0xFF9297AE, false);
         super.render(graphics, mouseX, mouseY, delta);
     }
 
